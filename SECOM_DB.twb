@@ -1,0 +1,3089 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20262.26.0912.1023                               -->
+<workbook _.fcp.WorkbookFingerprinting.true...author-id='40faa07a32b8a30087b1d4c9d3dad4debf2f4942208d4a1f851eec6964bce10d' _.fcp.WorkbookFingerprinting.true...creator-author-id='40faa07a32b8a30087b1d4c9d3dad4debf2f4942208d4a1f851eec6964bce10d' _.fcp.WorkbookFingerprinting.true...creator-license-type='public' _.fcp.WorkbookFingerprinting.true...creator-machine-id='40faa07a32b8a30087b1d4c9d3dad4debf2f4942208d4a1f851eec6964bce10d' _.fcp.WorkbookFingerprinting.true...license-type='public' _.fcp.WorkbookFingerprinting.true...machine-id='40faa07a32b8a30087b1d4c9d3dad4debf2f4942208d4a1f851eec6964bce10d' original-version='18.1' source-build='2026.2.3 (20262.26.0912.1023)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+    <_.fcp.WorkbookFingerprinting.true...WorkbookFingerprinting />
+    <WorksheetBackgroundTransparency />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='Rolling_failure_Trend+ (Secom_Workbook)' inline='true' name='federated.0vshqlz01xf9ym10n6bji01mtn28' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='Secom_Workbook' name='excel-direct.1hotjyu0j757g3174ghpb05wt6tw'>
+            <connection class='excel-direct' cleaning='no' compat='no' dataRefreshTime='' filename='C:/Users/keert/Downloads/Secom_Workbook.xlsx' interpretationMode='0' password='' server='' validate='no' />
+          </named-connection>
+        </named-connections>
+        <relation type='collection'>
+          <relation connection='excel-direct.1hotjyu0j757g3174ghpb05wt6tw' name='Rolling_failure_Trend' table='[Rolling_failure_Trend$]' type='table'>
+            <columns gridOrigin='A1:C87:no:A1:C87:0' header='yes' outcome='6'>
+              <column datatype='date' name='production_day' ordinal='0' />
+              <column datatype='integer' name='failed_units' ordinal='1' />
+              <column datatype='integer' name='rolling_7_day_failures' ordinal='2' />
+            </columns>
+          </relation>
+          <relation connection='excel-direct.1hotjyu0j757g3174ghpb05wt6tw' name='Failures_with_past_production' table='[Failures_with_past_production$]' type='table'>
+            <columns gridOrigin='A1:E87:no:A1:E87:0' header='yes' outcome='2'>
+              <column datatype='date' name='production_day' ordinal='0' />
+              <column datatype='integer' name='failed_units' ordinal='1' />
+              <column datatype='real' name='failure_rate' ordinal='2' />
+              <column datatype='integer' name='previous_day_failures' ordinal='3' />
+              <column datatype='integer' name='failure_change' ordinal='4' />
+            </columns>
+          </relation>
+          <relation connection='excel-direct.1hotjyu0j757g3174ghpb05wt6tw' name='Worst _Production _Days' table='[&apos;Worst _Production _Days$&apos;]' type='table'>
+            <columns gridOrigin='A1:E87:no:A1:E87:0' header='yes' outcome='6'>
+              <column datatype='date' name='production_day' ordinal='0' />
+              <column datatype='integer' name='total_units' ordinal='1' />
+              <column datatype='integer' name='failed_units' ordinal='2' />
+              <column datatype='real' name='failure_rate' ordinal='3' />
+              <column datatype='integer' name='failure_rank' ordinal='4' />
+            </columns>
+          </relation>
+          <relation all='true' name='Union' type='union'>
+            <columns header='yes'>
+              <column datatype='integer' name='Total_Units' />
+              <column datatype='integer' name='Passed_Units' />
+              <column datatype='integer' name='Failed_Units' />
+              <column datatype='real' name='Pass_Percentage' />
+              <column datatype='real' name='Failure_Percentage' />
+              <column datatype='string' name='sensor_name' />
+              <column datatype='real' name='pass_avg' />
+              <column datatype='real' name='fail_avg' />
+              <column datatype='real' name='mean_difference' />
+              <column datatype='real' name='absolute_difference' />
+              <column datatype='integer' name='sensor_rank' />
+              <column datatype='string' name='Sheet' />
+              <column datatype='string' name='Table Name' />
+            </columns>
+            <relation connection='excel-direct.1hotjyu0j757g3174ghpb05wt6tw' name='Overall_Manufacturing_Performan' table='[Overall_Manufacturing_Performan$]' type='table'>
+              <columns gridOrigin='A1:E2:no:A1:E2:0' header='yes' outcome='6'>
+                <column datatype='integer' name='Total_Units' ordinal='0' />
+                <column datatype='integer' name='Passed_Units' ordinal='1' />
+                <column datatype='integer' name='Failed_Units' ordinal='2' />
+                <column datatype='real' name='Pass_Percentage' ordinal='3' />
+                <column datatype='real' name='Failure_Percentage' ordinal='4' />
+              </columns>
+            </relation>
+            <relation connection='excel-direct.1hotjyu0j757g3174ghpb05wt6tw' name='Pass&amp;Fail_Average_difference' table='[&apos;Pass&amp;Fail_Average_difference$&apos;]' type='table'>
+              <columns gridOrigin='A1:F6:no:A1:F6:0' header='yes' outcome='6'>
+                <column datatype='string' name='sensor_name' ordinal='0' />
+                <column datatype='real' name='pass_avg' ordinal='1' />
+                <column datatype='real' name='fail_avg' ordinal='2' />
+                <column datatype='real' name='mean_difference' ordinal='3' />
+                <column datatype='real' name='absolute_difference' ordinal='4' />
+                <column datatype='integer' name='sensor_rank' ordinal='5' />
+              </columns>
+            </relation>
+          </relation>
+        </relation>
+        <cols>
+          <map key='[Failed_Units]' value='[Union].[Failed_Units]' />
+          <map key='[Failure_Percentage]' value='[Union].[Failure_Percentage]' />
+          <map key='[Pass_Percentage]' value='[Union].[Pass_Percentage]' />
+          <map key='[Passed_Units]' value='[Union].[Passed_Units]' />
+          <map key='[Sheet]' value='[Union].[Sheet]' />
+          <map key='[Table Name]' value='[Union].[Table Name]' />
+          <map key='[Total_Units]' value='[Union].[Total_Units]' />
+          <map key='[absolute_difference]' value='[Union].[absolute_difference]' />
+          <map key='[fail_avg]' value='[Union].[fail_avg]' />
+          <map key='[failed_units (Failures!with!past!production)]' value='[Failures_with_past_production].[failed_units]' />
+          <map key='[failed_units (Worst !Production !Days)]' value='[Worst _Production _Days].[failed_units]' />
+          <map key='[failed_units]' value='[Rolling_failure_Trend].[failed_units]' />
+          <map key='[failure_change]' value='[Failures_with_past_production].[failure_change]' />
+          <map key='[failure_rank]' value='[Worst _Production _Days].[failure_rank]' />
+          <map key='[failure_rate (Worst !Production !Days)]' value='[Worst _Production _Days].[failure_rate]' />
+          <map key='[failure_rate]' value='[Failures_with_past_production].[failure_rate]' />
+          <map key='[mean_difference]' value='[Union].[mean_difference]' />
+          <map key='[pass_avg]' value='[Union].[pass_avg]' />
+          <map key='[previous_day_failures]' value='[Failures_with_past_production].[previous_day_failures]' />
+          <map key='[production_day (Failures!with!past!production)]' value='[Failures_with_past_production].[production_day]' />
+          <map key='[production_day (Worst !Production !Days)]' value='[Worst _Production _Days].[production_day]' />
+          <map key='[production_day]' value='[Rolling_failure_Trend].[production_day]' />
+          <map key='[rolling_7_day_failures]' value='[Rolling_failure_Trend].[rolling_7_day_failures]' />
+          <map key='[sensor_name]' value='[Union].[sensor_name]' />
+          <map key='[sensor_rank]' value='[Union].[sensor_rank]' />
+          <map key='[total_units]' value='[Worst _Production _Days].[total_units]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Rolling_failure_Trend]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='integer' name='context'>0</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1:C87:no:A1:C87:0&quot;</attribute>
+              <attribute datatype='boolean' name='header'>true</attribute>
+              <attribute datatype='integer' name='outcome'>6</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Failures_with_past_production]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='integer' name='context'>0</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1:E87:no:A1:E87:0&quot;</attribute>
+              <attribute datatype='boolean' name='header'>true</attribute>
+              <attribute datatype='integer' name='outcome'>2</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Worst _Production _Days]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='integer' name='context'>0</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1:E87:no:A1:E87:0&quot;</attribute>
+              <attribute datatype='boolean' name='header'>true</attribute>
+              <attribute datatype='integer' name='outcome'>6</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Union]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>production_day</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[production_day]</local-name>
+            <parent-name>[Rolling_failure_Trend]</parent-name>
+            <remote-alias>production_day</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;DATE&quot;</attribute>
+            </attributes>
+            <object-id>[Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>failed_units</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[failed_units]</local-name>
+            <parent-name>[Rolling_failure_Trend]</parent-name>
+            <remote-alias>failed_units</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>rolling_7_day_failures</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[rolling_7_day_failures]</local-name>
+            <parent-name>[Rolling_failure_Trend]</parent-name>
+            <remote-alias>rolling_7_day_failures</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>production_day</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[production_day (Failures!with!past!production)]</local-name>
+            <parent-name>[Failures_with_past_production]</parent-name>
+            <remote-alias>production_day</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;DATE&quot;</attribute>
+            </attributes>
+            <object-id>[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>failed_units</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[failed_units (Failures!with!past!production)]</local-name>
+            <parent-name>[Failures_with_past_production]</parent-name>
+            <remote-alias>failed_units</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>failure_rate</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[failure_rate]</local-name>
+            <parent-name>[Failures_with_past_production]</parent-name>
+            <remote-alias>failure_rate</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;R8&quot;</attribute>
+            </attributes>
+            <object-id>[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>previous_day_failures</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[previous_day_failures]</local-name>
+            <parent-name>[Failures_with_past_production]</parent-name>
+            <remote-alias>previous_day_failures</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>failure_change</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[failure_change]</local-name>
+            <parent-name>[Failures_with_past_production]</parent-name>
+            <remote-alias>failure_change</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>production_day</remote-name>
+            <remote-type>7</remote-type>
+            <local-name>[production_day (Worst !Production !Days)]</local-name>
+            <parent-name>[Worst _Production _Days]</parent-name>
+            <remote-alias>production_day</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;DATE&quot;</attribute>
+            </attributes>
+            <object-id>[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>total_units</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[total_units]</local-name>
+            <parent-name>[Worst _Production _Days]</parent-name>
+            <remote-alias>total_units</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>failed_units</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[failed_units (Worst !Production !Days)]</local-name>
+            <parent-name>[Worst _Production _Days]</parent-name>
+            <remote-alias>failed_units</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>failure_rate</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[failure_rate (Worst !Production !Days)]</local-name>
+            <parent-name>[Worst _Production _Days]</parent-name>
+            <remote-alias>failure_rate</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>15</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;R8&quot;</attribute>
+            </attributes>
+            <object-id>[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>failure_rank</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[failure_rank]</local-name>
+            <parent-name>[Worst _Production _Days]</parent-name>
+            <remote-alias>failure_rank</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Total_Units</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Total_Units]</local-name>
+            <parent-name>[Union]</parent-name>
+            <remote-alias>Total_Units</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Passed_Units</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Passed_Units]</local-name>
+            <parent-name>[Union]</parent-name>
+            <remote-alias>Passed_Units</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Failed_Units</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Failed_Units]</local-name>
+            <parent-name>[Union]</parent-name>
+            <remote-alias>Failed_Units</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Pass_Percentage</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Pass_Percentage]</local-name>
+            <parent-name>[Union]</parent-name>
+            <remote-alias>Pass_Percentage</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Failure_Percentage</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Failure_Percentage]</local-name>
+            <parent-name>[Union]</parent-name>
+            <remote-alias>Failure_Percentage</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sensor_name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[sensor_name]</local-name>
+            <parent-name>[Union]</parent-name>
+            <remote-alias>sensor_name</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>pass_avg</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[pass_avg]</local-name>
+            <parent-name>[Union]</parent-name>
+            <remote-alias>pass_avg</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>fail_avg</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[fail_avg]</local-name>
+            <parent-name>[Union]</parent-name>
+            <remote-alias>fail_avg</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>mean_difference</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[mean_difference]</local-name>
+            <parent-name>[Union]</parent-name>
+            <remote-alias>mean_difference</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>absolute_difference</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[absolute_difference]</local-name>
+            <parent-name>[Union]</parent-name>
+            <remote-alias>absolute_difference</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>sensor_rank</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[sensor_rank]</local-name>
+            <parent-name>[Union]</parent-name>
+            <remote-alias>sensor_rank</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Sheet</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Sheet]</local-name>
+            <parent-name>[Union]</parent-name>
+            <remote-alias>Sheet</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Table Name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Table Name]</local-name>
+            <parent-name>[Union]</parent-name>
+            <remote-alias>Table Name</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Box' datatype='string' name='[Calculation_1478023070302210]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='&quot;&quot;' />
+      </column>
+      <column datatype='integer' name='[Failed_Units]' role='measure' type='quantitative' />
+      <column datatype='real' name='[Failure_Percentage]' role='measure' type='quantitative' />
+      <column caption='Failures_with_past_production' datatype='table' name='[__tableau_internal_object_id__].[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]' role='measure' type='quantitative' />
+      <column caption='Rolling_failure_Trend' datatype='table' name='[__tableau_internal_object_id__].[Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156]' role='measure' type='quantitative' />
+      <column caption='Worst _Production _Days' datatype='table' name='[__tableau_internal_object_id__].[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]' role='measure' type='quantitative' />
+      <column caption='Union' datatype='table' name='[__tableau_internal_object_id__].[_F7886D2A8D6848D1B3BACA260D7D8E68]' role='measure' type='quantitative' />
+      <column datatype='real' name='[fail_avg]' role='measure' type='quantitative' />
+      <column caption='failed units (Failures!with!past!production)' datatype='integer' name='[failed_units (Failures!with!past!production)]' role='measure' type='quantitative' />
+      <column caption='failed units (Worst !Production !Days)' datatype='integer' name='[failed_units (Worst !Production !Days)]' role='measure' type='quantitative' />
+      <column caption='Failed Units' datatype='integer' name='[failed_units]' role='measure' type='quantitative' />
+      <column caption='Failure Change' datatype='integer' name='[failure_change]' role='measure' type='quantitative' />
+      <column caption='Failure Rank' datatype='integer' name='[failure_rank]' role='measure' type='quantitative' />
+      <column caption='failure rate (Worst !Production !Days)' datatype='real' name='[failure_rate (Worst !Production !Days)]' role='measure' type='quantitative' />
+      <column caption='Failure Rate' datatype='real' name='[failure_rate]' role='measure' type='quantitative' />
+      <column datatype='real' name='[mean_difference]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pass_avg]' role='measure' type='quantitative' />
+      <column caption='Previous Day Failures' datatype='integer' name='[previous_day_failures]' role='measure' type='quantitative' />
+      <column caption='production day (Failures!with!past!production)' datatype='date' name='[production_day (Failures!with!past!production)]' role='dimension' type='ordinal' />
+      <column caption='production day (Worst !Production !Days)' datatype='date' name='[production_day (Worst !Production !Days)]' role='dimension' type='ordinal' />
+      <column caption='Production Day' datatype='date' name='[production_day]' role='dimension' type='ordinal' />
+      <column caption='Rolling 7 Day Failures' datatype='integer' name='[rolling_7_day_failures]' role='measure' type='quantitative' />
+      <column datatype='string' name='[sensor_name]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[sensor_rank]' role='measure' type='quantitative' />
+      <column caption='Total Units' datatype='integer' name='[total_units]' role='measure' type='quantitative' />
+      <column-instance column='[failed_units]' derivation='Avg' name='[avg:failed_units:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[failed_units]' derivation='Max' name='[max:failed_units:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[failed_units]' derivation='Median' name='[med:failed_units:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[sensor_name]' derivation='None' name='[none:sensor_name:nk]' pivot='key' type='nominal' />
+      <column-instance column='[Failed_Units]' derivation='Sum' name='[sum:Failed_Units:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Failure_Percentage]' derivation='Sum' name='[sum:Failure_Percentage:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[fail_avg]' derivation='Sum' name='[sum:fail_avg:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[failed_units]' derivation='Sum' name='[sum:failed_units:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[mean_difference]' derivation='Sum' name='[sum:mean_difference:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[pass_avg]' derivation='Sum' name='[sum:pass_avg:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[rolling_7_day_failures]' derivation='Sum' name='[sum:rolling_7_day_failures:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[sensor_rank]' derivation='Sum' name='[sum:sensor_rank:qk]' pivot='key' type='quantitative' />
+      <extract count='-1' enabled='true' object-id='' units='records' user-specific='false'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname='C:/Users/keert/AppData/Local/Temp/TableauTemp/#TableauTemp_1bbut791lqagbr143yuzj1j9l178.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='11/30/2026 03:11:07 PM' username='tableau_internal_user'>
+          <relation type='collection'>
+            <relation name='Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156' table='[Extract].[Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156]' type='table' />
+            <relation name='Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89' table='[Extract].[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]' type='table' />
+            <relation name='Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5' table='[Extract].[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]' type='table' />
+            <relation name='_F7886D2A8D6848D1B3BACA260D7D8E68' table='[Extract].[_F7886D2A8D6848D1B3BACA260D7D8E68]' type='table' />
+          </relation>
+          <cols>
+            <map key='[Failed_Units]' value='[_F7886D2A8D6848D1B3BACA260D7D8E68].[Failed_Units]' />
+            <map key='[Failure_Percentage]' value='[_F7886D2A8D6848D1B3BACA260D7D8E68].[Failure_Percentage]' />
+            <map key='[Pass_Percentage]' value='[_F7886D2A8D6848D1B3BACA260D7D8E68].[Pass_Percentage]' />
+            <map key='[Passed_Units]' value='[_F7886D2A8D6848D1B3BACA260D7D8E68].[Passed_Units]' />
+            <map key='[Sheet]' value='[_F7886D2A8D6848D1B3BACA260D7D8E68].[Sheet]' />
+            <map key='[Table Name]' value='[_F7886D2A8D6848D1B3BACA260D7D8E68].[Table Name]' />
+            <map key='[Total_Units]' value='[_F7886D2A8D6848D1B3BACA260D7D8E68].[Total_Units]' />
+            <map key='[absolute_difference]' value='[_F7886D2A8D6848D1B3BACA260D7D8E68].[absolute_difference]' />
+            <map key='[fail_avg]' value='[_F7886D2A8D6848D1B3BACA260D7D8E68].[fail_avg]' />
+            <map key='[failed_units (Failures!with!past!production)]' value='[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89].[failed_units]' />
+            <map key='[failed_units (Worst !Production !Days)]' value='[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5].[failed_units]' />
+            <map key='[failed_units]' value='[Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156].[failed_units]' />
+            <map key='[failure_change]' value='[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89].[failure_change]' />
+            <map key='[failure_rank]' value='[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5].[failure_rank]' />
+            <map key='[failure_rate (Worst !Production !Days)]' value='[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5].[failure_rate]' />
+            <map key='[failure_rate]' value='[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89].[failure_rate]' />
+            <map key='[mean_difference]' value='[_F7886D2A8D6848D1B3BACA260D7D8E68].[mean_difference]' />
+            <map key='[pass_avg]' value='[_F7886D2A8D6848D1B3BACA260D7D8E68].[pass_avg]' />
+            <map key='[previous_day_failures]' value='[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89].[previous_day_failures]' />
+            <map key='[production_day (Failures!with!past!production)]' value='[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89].[production_day]' />
+            <map key='[production_day (Worst !Production !Days)]' value='[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5].[production_day]' />
+            <map key='[production_day]' value='[Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156].[production_day]' />
+            <map key='[rolling_7_day_failures]' value='[Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156].[rolling_7_day_failures]' />
+            <map key='[sensor_name]' value='[_F7886D2A8D6848D1B3BACA260D7D8E68].[sensor_name]' />
+            <map key='[sensor_rank]' value='[_F7886D2A8D6848D1B3BACA260D7D8E68].[sensor_rank]' />
+            <map key='[total_units]' value='[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5].[total_units]' />
+          </cols>
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>production_day</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[production_day]</local-name>
+              <parent-name>[Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156]</parent-name>
+              <remote-alias>production_day</remote-alias>
+              <ordinal>0</ordinal>
+              <family>Rolling_failure_Trend</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>86</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>failed_units</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[failed_units]</local-name>
+              <parent-name>[Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156]</parent-name>
+              <remote-alias>failed_units</remote-alias>
+              <ordinal>1</ordinal>
+              <family>Rolling_failure_Trend</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>39</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>rolling_7_day_failures</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[rolling_7_day_failures]</local-name>
+              <parent-name>[Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156]</parent-name>
+              <remote-alias>rolling_7_day_failures</remote-alias>
+              <ordinal>2</ordinal>
+              <family>Rolling_failure_Trend</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>67</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>production_day</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[production_day (Failures!with!past!production)]</local-name>
+              <parent-name>[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]</parent-name>
+              <remote-alias>production_day</remote-alias>
+              <ordinal>3</ordinal>
+              <family>Failures_with_past_production</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>86</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>failed_units</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[failed_units (Failures!with!past!production)]</local-name>
+              <parent-name>[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]</parent-name>
+              <remote-alias>failed_units</remote-alias>
+              <ordinal>4</ordinal>
+              <family>Failures_with_past_production</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>39</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>failure_rate</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[failure_rate]</local-name>
+              <parent-name>[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]</parent-name>
+              <remote-alias>failure_rate</remote-alias>
+              <ordinal>5</ordinal>
+              <family>Failures_with_past_production</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>36</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>previous_day_failures</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[previous_day_failures]</local-name>
+              <parent-name>[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]</parent-name>
+              <remote-alias>previous_day_failures</remote-alias>
+              <ordinal>6</ordinal>
+              <family>Failures_with_past_production</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>40</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>failure_change</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[failure_change]</local-name>
+              <parent-name>[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]</parent-name>
+              <remote-alias>failure_change</remote-alias>
+              <ordinal>7</ordinal>
+              <family>Failures_with_past_production</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>37</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>production_day</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[production_day (Worst !Production !Days)]</local-name>
+              <parent-name>[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]</parent-name>
+              <remote-alias>production_day</remote-alias>
+              <ordinal>8</ordinal>
+              <family>Worst _Production _Days</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>86</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>total_units</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[total_units]</local-name>
+              <parent-name>[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]</parent-name>
+              <remote-alias>total_units</remote-alias>
+              <ordinal>9</ordinal>
+              <family>Worst _Production _Days</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>40</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>failed_units</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[failed_units (Worst !Production !Days)]</local-name>
+              <parent-name>[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]</parent-name>
+              <remote-alias>failed_units</remote-alias>
+              <ordinal>10</ordinal>
+              <family>Worst _Production _Days</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>39</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>failure_rate</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[failure_rate (Worst !Production !Days)]</local-name>
+              <parent-name>[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]</parent-name>
+              <remote-alias>failure_rate</remote-alias>
+              <ordinal>11</ordinal>
+              <family>Worst _Production _Days</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>36</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>failure_rank</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[failure_rank]</local-name>
+              <parent-name>[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]</parent-name>
+              <remote-alias>failure_rank</remote-alias>
+              <ordinal>12</ordinal>
+              <family>Worst _Production _Days</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>36</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Total_Units</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Total_Units]</local-name>
+              <parent-name>[_F7886D2A8D6848D1B3BACA260D7D8E68]</parent-name>
+              <remote-alias>Total_Units</remote-alias>
+              <ordinal>13</ordinal>
+              <family>Union</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Passed_Units</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Passed_Units]</local-name>
+              <parent-name>[_F7886D2A8D6848D1B3BACA260D7D8E68]</parent-name>
+              <remote-alias>Passed_Units</remote-alias>
+              <ordinal>14</ordinal>
+              <family>Union</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Failed_Units</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Failed_Units]</local-name>
+              <parent-name>[_F7886D2A8D6848D1B3BACA260D7D8E68]</parent-name>
+              <remote-alias>Failed_Units</remote-alias>
+              <ordinal>15</ordinal>
+              <family>Union</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Pass_Percentage</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Pass_Percentage]</local-name>
+              <parent-name>[_F7886D2A8D6848D1B3BACA260D7D8E68]</parent-name>
+              <remote-alias>Pass_Percentage</remote-alias>
+              <ordinal>16</ordinal>
+              <family>Union</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Failure_Percentage</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Failure_Percentage]</local-name>
+              <parent-name>[_F7886D2A8D6848D1B3BACA260D7D8E68]</parent-name>
+              <remote-alias>Failure_Percentage</remote-alias>
+              <ordinal>17</ordinal>
+              <family>Union</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>sensor_name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[sensor_name]</local-name>
+              <parent-name>[_F7886D2A8D6848D1B3BACA260D7D8E68]</parent-name>
+              <remote-alias>sensor_name</remote-alias>
+              <ordinal>18</ordinal>
+              <family>Union</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>6</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>pass_avg</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[pass_avg]</local-name>
+              <parent-name>[_F7886D2A8D6848D1B3BACA260D7D8E68]</parent-name>
+              <remote-alias>pass_avg</remote-alias>
+              <ordinal>19</ordinal>
+              <family>Union</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>6</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>fail_avg</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[fail_avg]</local-name>
+              <parent-name>[_F7886D2A8D6848D1B3BACA260D7D8E68]</parent-name>
+              <remote-alias>fail_avg</remote-alias>
+              <ordinal>20</ordinal>
+              <family>Union</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>6</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>mean_difference</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[mean_difference]</local-name>
+              <parent-name>[_F7886D2A8D6848D1B3BACA260D7D8E68]</parent-name>
+              <remote-alias>mean_difference</remote-alias>
+              <ordinal>21</ordinal>
+              <family>Union</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>6</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>absolute_difference</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[absolute_difference]</local-name>
+              <parent-name>[_F7886D2A8D6848D1B3BACA260D7D8E68]</parent-name>
+              <remote-alias>absolute_difference</remote-alias>
+              <ordinal>22</ordinal>
+              <family>Union</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>6</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>sensor_rank</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[sensor_rank]</local-name>
+              <parent-name>[_F7886D2A8D6848D1B3BACA260D7D8E68]</parent-name>
+              <remote-alias>sensor_rank</remote-alias>
+              <ordinal>23</ordinal>
+              <family>Union</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>6</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Sheet</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Sheet]</local-name>
+              <parent-name>[_F7886D2A8D6848D1B3BACA260D7D8E68]</parent-name>
+              <remote-alias>Sheet</remote-alias>
+              <ordinal>24</ordinal>
+              <family>Union</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Table Name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Table Name]</local-name>
+              <parent-name>[_F7886D2A8D6848D1B3BACA260D7D8E68]</parent-name>
+              <remote-alias>Table Name</remote-alias>
+              <ordinal>25</ordinal>
+              <family>Union</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[_F7886D2A8D6848D1B3BACA260D7D8E68]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[:Measure Names]' type='palette'>
+            <map to='#4e79a7'>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[avg:failed_units:qk]&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[max:failed_units:qk]&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[med:failed_units:qk]&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:failed_units:qk]&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:Failed_Units:qk]&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:pass_avg:qk]&quot;</bucket>
+            </map>
+            <map to='#76b7b2'>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:mean_difference:qk]&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:sensor_rank:qk]&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:fail_avg:qk]&quot;</bucket>
+            </map>
+            <map to='#edc948'>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28]&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:Failure_Percentage:qk]&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:rolling_7_day_failures:qk]&quot;</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[none:sensor_name:nk]' palette='summer_10_0' type='palette'>
+            <map to='#00a2b3'>
+              <bucket>&quot;Sensor_4&quot;</bucket>
+            </map>
+            <map to='#8fb202'>
+              <bucket>%null%</bucket>
+            </map>
+            <map to='#97cfd0'>
+              <bucket>&quot;Sensor_5&quot;</bucket>
+            </map>
+            <map to='#b9ca5d'>
+              <bucket>&quot;Sensor_1&quot;</bucket>
+            </map>
+            <map to='#cf3e53'>
+              <bucket>&quot;Sensor_2&quot;</bucket>
+            </map>
+            <map to='#f1788d'>
+              <bucket>&quot;Sensor_3&quot;</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;India&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='Failures_with_past_production' id='Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89'>
+            <properties context=''>
+              <relation connection='excel-direct.1hotjyu0j757g3174ghpb05wt6tw' name='Failures_with_past_production' table='[Failures_with_past_production$]' type='table'>
+                <columns gridOrigin='A1:E87:no:A1:E87:0' header='yes' outcome='2'>
+                  <column datatype='date' name='production_day' ordinal='0' />
+                  <column datatype='integer' name='failed_units' ordinal='1' />
+                  <column datatype='real' name='failure_rate' ordinal='2' />
+                  <column datatype='integer' name='previous_day_failures' ordinal='3' />
+                  <column datatype='integer' name='failure_change' ordinal='4' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89' table='[Extract].[Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89]' type='table' />
+            </properties>
+          </object>
+          <object caption='Rolling_failure_Trend' id='Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156'>
+            <properties context=''>
+              <relation connection='excel-direct.1hotjyu0j757g3174ghpb05wt6tw' name='Rolling_failure_Trend' table='[Rolling_failure_Trend$]' type='table'>
+                <columns gridOrigin='A1:C87:no:A1:C87:0' header='yes' outcome='6'>
+                  <column datatype='date' name='production_day' ordinal='0' />
+                  <column datatype='integer' name='failed_units' ordinal='1' />
+                  <column datatype='integer' name='rolling_7_day_failures' ordinal='2' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156' table='[Extract].[Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156]' type='table' />
+            </properties>
+          </object>
+          <object caption='Worst _Production _Days' id='Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5'>
+            <properties context=''>
+              <relation connection='excel-direct.1hotjyu0j757g3174ghpb05wt6tw' name='Worst _Production _Days' table='[&apos;Worst _Production _Days$&apos;]' type='table'>
+                <columns gridOrigin='A1:E87:no:A1:E87:0' header='yes' outcome='6'>
+                  <column datatype='date' name='production_day' ordinal='0' />
+                  <column datatype='integer' name='total_units' ordinal='1' />
+                  <column datatype='integer' name='failed_units' ordinal='2' />
+                  <column datatype='real' name='failure_rate' ordinal='3' />
+                  <column datatype='integer' name='failure_rank' ordinal='4' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5' table='[Extract].[Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5]' type='table' />
+            </properties>
+          </object>
+          <object caption='Union' id='_F7886D2A8D6848D1B3BACA260D7D8E68'>
+            <properties context=''>
+              <relation all='true' name='Union' type='union'>
+                <columns header='yes'>
+                  <column datatype='integer' name='Total_Units' />
+                  <column datatype='integer' name='Passed_Units' />
+                  <column datatype='integer' name='Failed_Units' />
+                  <column datatype='real' name='Pass_Percentage' />
+                  <column datatype='real' name='Failure_Percentage' />
+                  <column datatype='string' name='sensor_name' />
+                  <column datatype='real' name='pass_avg' />
+                  <column datatype='real' name='fail_avg' />
+                  <column datatype='real' name='mean_difference' />
+                  <column datatype='real' name='absolute_difference' />
+                  <column datatype='integer' name='sensor_rank' />
+                  <column datatype='string' name='Sheet' />
+                  <column datatype='string' name='Table Name' />
+                </columns>
+                <relation connection='excel-direct.1hotjyu0j757g3174ghpb05wt6tw' name='Overall_Manufacturing_Performan' table='[Overall_Manufacturing_Performan$]' type='table'>
+                  <columns gridOrigin='A1:E2:no:A1:E2:0' header='yes' outcome='6'>
+                    <column datatype='integer' name='Total_Units' ordinal='0' />
+                    <column datatype='integer' name='Passed_Units' ordinal='1' />
+                    <column datatype='integer' name='Failed_Units' ordinal='2' />
+                    <column datatype='real' name='Pass_Percentage' ordinal='3' />
+                    <column datatype='real' name='Failure_Percentage' ordinal='4' />
+                  </columns>
+                </relation>
+                <relation connection='excel-direct.1hotjyu0j757g3174ghpb05wt6tw' name='Pass&amp;Fail_Average_difference' table='[&apos;Pass&amp;Fail_Average_difference$&apos;]' type='table'>
+                  <columns gridOrigin='A1:F6:no:A1:F6:0' header='yes' outcome='6'>
+                    <column datatype='string' name='sensor_name' ordinal='0' />
+                    <column datatype='real' name='pass_avg' ordinal='1' />
+                    <column datatype='real' name='fail_avg' ordinal='2' />
+                    <column datatype='real' name='mean_difference' ordinal='3' />
+                    <column datatype='real' name='absolute_difference' ordinal='4' />
+                    <column datatype='integer' name='sensor_rank' ordinal='5' />
+                  </columns>
+                </relation>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='_F7886D2A8D6848D1B3BACA260D7D8E68' table='[Extract].[_F7886D2A8D6848D1B3BACA260D7D8E68]' type='table' />
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[production_day]' />
+              <expression op='[production_day (Failures!with!past!production)]' />
+            </expression>
+            <first-end-point object-id='Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156' />
+            <second-end-point object-id='Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[production_day (Failures!with!past!production)]' />
+              <expression op='[production_day (Worst !Production !Days)]' />
+            </expression>
+            <first-end-point object-id='Failures!with!past!production_B84D8852759F4E78B624E8238CEA8B89' />
+            <second-end-point object-id='Worst !Production !Days_B13EA3BF078F434E8F3D26512A930FF5' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[failed_units]' />
+              <expression op='[Failed_Units]' />
+            </expression>
+            <first-end-point object-id='Rolling!failure!Trend_D423BDA183D94376821FAA93164DC156' />
+            <second-end-point object-id='_F7886D2A8D6848D1B3BACA260D7D8E68' />
+          </relationship>
+        </relationships>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Daily Failure Trend'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#000000' fontname='Times New Roman'>Daily Failures vs 7-Day Rolling Failures</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Rolling_failure_Trend+ (Secom_Workbook)' name='federated.0vshqlz01xf9ym10n6bji01mtn28' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0vshqlz01xf9ym10n6bji01mtn28'>
+            <column-instance column='[production_day]' derivation='Day' name='[dy:production_day:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[production_day]' derivation='Day' name='[dy:production_day:qk]' pivot='key' type='quantitative' />
+            <column caption='Failed Units' datatype='integer' name='[failed_units]' role='measure' type='quantitative' />
+            <column caption='Production Day' datatype='date' name='[production_day]' role='dimension' type='ordinal' />
+            <column caption='Rolling 7 Day Failures' datatype='integer' name='[rolling_7_day_failures]' role='measure' type='quantitative' />
+            <column-instance column='[failed_units]' derivation='Sum' name='[sum:failed_units:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[rolling_7_day_failures]' derivation='Sum' name='[sum:rolling_7_day_failures:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <manual-sort column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:failed_units:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:rolling_7_day_failures:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:failed_units:qk]' field-type='quantitative' fold='true' max='209' min='-3' range-type='fixed' scope='rows' type='space' />
+            <format attr='width' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:rolling_7_day_failures:qk]' value='33' />
+            <format attr='width' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:failed_units:qk]' value='33' />
+            <encoding attr='space' class='0' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:rolling_7_day_failures:qk]' field-type='quantitative' max='1377' min='-19' range-type='fixed' scope='rows' type='space' />
+            <format attr='display' class='0' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:failed_units:qk]' scope='rows' value='false' />
+            <format attr='display' class='0' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:rolling_7_day_failures:qk]' scope='rows' value='false' />
+            <format attr='display' class='0' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[dy:production_day:qk]' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[dy:production_day:ok]' value='36' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='border-width' data-class='total' scope='cols' value='0' />
+            <format attr='border-style' data-class='total' scope='cols' value='none' />
+          </style-rule>
+          <style-rule element='pane'>
+            <format attr='border-width' data-class='total' scope='cols' value='0' />
+            <format attr='border-style' data-class='total' scope='cols' value='none' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#00000000' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-size' value='0' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='stroke-size' value='0' />
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='line-pattern-only' scope='cols' value='solid' />
+            <format attr='stroke-size' scope='cols' value='0' />
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='stroke-size' scope='rows' value='0' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='4' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[:Measure Names]' />
+            </encodings>
+            <style>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='5' selection-relaxation-option='selection-relaxation-allow' y-axis-name='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:rolling_7_day_failures:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[:Measure Names]' />
+            </encodings>
+          </pane>
+          <pane id='6' selection-relaxation-option='selection-relaxation-allow' y-axis-name='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:failed_units:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[:Measure Names]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:rolling_7_day_failures:qk] + [federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:failed_units:qk])</rows>
+        <cols>[federated.0vshqlz01xf9ym10n6bji01mtn28].[dy:production_day:qk]</cols>
+      </table>
+      <simple-id uuid='{7F060C91-2D82-4E7A-B885-12BF04126727}' />
+    </worksheet>
+    <worksheet name='Failure Rate Trend'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#000000' fontname='Times New Roman'>Daily Manufacturing Failure Rate</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Rolling_failure_Trend+ (Secom_Workbook)' name='federated.0vshqlz01xf9ym10n6bji01mtn28' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0vshqlz01xf9ym10n6bji01mtn28'>
+            <column caption='Failure Change' datatype='integer' name='[failure_change]' role='measure' type='quantitative' />
+            <column caption='Failure Rate' datatype='real' name='[failure_rate]' role='measure' type='quantitative' />
+            <column caption='Previous Day Failures' datatype='integer' name='[previous_day_failures]' role='measure' type='quantitative' />
+            <column caption='production day (Failures!with!past!production)' datatype='date' name='[production_day (Failures!with!past!production)]' role='dimension' type='ordinal' />
+            <column-instance column='[failure_change]' derivation='Sum' name='[sum:failure_change:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[failure_rate]' derivation='Sum' name='[sum:failure_rate:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[previous_day_failures]' derivation='Sum' name='[sum:previous_day_failures:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[production_day (Failures!with!past!production)]' derivation='Week-Trunc' name='[twk:production_day (Failures!with!past!production):qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[twk:production_day (Failures!with!past!production):qk]' field-type='quantitative' max='#2008-11-19 21:26:52.301#' min='#2008-06-29 15:11:11.064#' range-type='fixed' scope='cols' type='space' />
+            <encoding attr='space' class='0' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:failure_rate:qk]' field-type='quantitative' max='904.43798831975687' min='-134.81116947038976' range-type='fixed' scope='rows' type='space' />
+            <format attr='display' class='0' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:failure_rate:qk]' scope='rows' value='false' />
+            <format attr='display' class='0' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[twk:production_day (Failures!with!past!production):qk]' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#00000000' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='stroke-size' scope='rows' value='0' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-size' scope='rows' value='0' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='stroke-size' scope='rows' value='0' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='4' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <tooltip column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:failure_change:qk]' />
+              <tooltip column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:previous_day_failures:qk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:failure_rate:qk]</rows>
+        <cols>[federated.0vshqlz01xf9ym10n6bji01mtn28].[twk:production_day (Failures!with!past!production):qk]</cols>
+      </table>
+      <simple-id uuid='{D6A3D602-D223-4B29-8699-E9F16885D5B3}' />
+    </worksheet>
+    <worksheet name='Sensor Comparison'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#000000' fontname='Times New Roman'>Sensor Average Comparison: Passed vs Failed Units</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Rolling_failure_Trend+ (Secom_Workbook)' name='federated.0vshqlz01xf9ym10n6bji01mtn28' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0vshqlz01xf9ym10n6bji01mtn28'>
+            <column caption='sum(0)' datatype='integer' name='[Calculation_1626181356392449]' role='measure' type='quantitative' user:unnamed='Sheet 5'>
+              <calculation class='tableau' formula='sum(0)' />
+            </column>
+            <column datatype='real' name='[fail_avg]' role='measure' type='quantitative' />
+            <column-instance column='[sensor_name]' derivation='None' name='[none:sensor_name:nk]' pivot='key' type='nominal' />
+            <column datatype='real' name='[pass_avg]' role='measure' type='quantitative' />
+            <column datatype='string' name='[sensor_name]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[sensor_rank]' role='measure' type='quantitative' />
+            <column-instance column='[fail_avg]' derivation='Sum' name='[sum:fail_avg:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[pass_avg]' derivation='Sum' name='[sum:pass_avg:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[sensor_rank]' derivation='Sum' name='[sum:sensor_rank:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_1626181356392449]' derivation='User' name='[usr:Calculation_1626181356392449:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <manual-sort column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[none:sensor_name:nk]' direction='ASC'>
+            <dictionary>
+              <bucket>%null%</bucket>
+              <bucket>&quot;Sensor_1&quot;</bucket>
+              <bucket>&quot;Sensor_2&quot;</bucket>
+              <bucket>&quot;Sensor_3&quot;</bucket>
+              <bucket>&quot;Sensor_4&quot;</bucket>
+              <bucket>&quot;Sensor_5&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='1' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[usr:Calculation_1626181356392449:qk]' field-type='quantitative' fold='true' scope='cols' synchronized='true' type='space' />
+            <format attr='display' class='1' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[usr:Calculation_1626181356392449:qk]' scope='cols' value='false' />
+            <format attr='display' class='0' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[usr:Calculation_1626181356392449:qk]' scope='cols' value='false' />
+            <format attr='stroke-size' value='0' />
+            <format attr='tick-color' value='#00000000' />
+          </style-rule>
+          <style-rule element='pane'>
+            <format attr='border-width' data-class='total' scope='rows' value='0' />
+            <format attr='border-style' data-class='total' scope='rows' value='none' />
+            <format attr='border-width' data-class='total' scope='cols' value='0' />
+            <format attr='border-style' data-class='total' scope='cols' value='none' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#00000000' />
+          </style-rule>
+          <style-rule element='dropline'>
+            <format attr='stroke-size' value='0' />
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='stroke-size' value='0' />
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-size' value='0' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='stroke-size' value='0' />
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='stroke-size' scope='rows' value='0' />
+            <format attr='line-visibility' scope='rows' value='off' />
+            <format attr='stroke-size' scope='cols' value='0' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Pie' />
+          </pane>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow' x-axis-name='[federated.0vshqlz01xf9ym10n6bji01mtn28].[usr:Calculation_1626181356392449:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Pie' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <color column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[none:sensor_name:nk]' />
+              <size column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:pass_avg:qk]' />
+              <tooltip column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:sensor_rank:qk]' />
+              <lod column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:fail_avg:qk]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#757575'>sensor_name:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0vshqlz01xf9ym10n6bji01mtn28].[none:sensor_name:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>fail_avg:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:fail_avg:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>pass_avg:&#9;</run>
+                <run bold='true' fontcolor='#1b1b1b'><![CDATA[<[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:pass_avg:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>sensor_rank:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:sensor_rank:qk]>]]></run>
+                <run>Æ&#10;</run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='size' value='3.1712706089019775' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='false' />
+              </style-rule>
+              <style-rule element='trendline'>
+                <format attr='stroke-size' value='0' />
+                <format attr='line-visibility' value='off' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow' x-axis-name='[federated.0vshqlz01xf9ym10n6bji01mtn28].[usr:Calculation_1626181356392449:qk]' x-index='1'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='size' value='1.7251380681991577' />
+                <format attr='mark-color' value='#ffffff' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols>([federated.0vshqlz01xf9ym10n6bji01mtn28].[usr:Calculation_1626181356392449:qk] + [federated.0vshqlz01xf9ym10n6bji01mtn28].[usr:Calculation_1626181356392449:qk])</cols>
+      </table>
+      <simple-id uuid='{DB11F474-FB5D-4052-944E-99E1D60080CB}' />
+    </worksheet>
+    <worksheet name='Sheet 6'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Rolling_failure_Trend+ (Secom_Workbook)' name='federated.0vshqlz01xf9ym10n6bji01mtn28' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0vshqlz01xf9ym10n6bji01mtn28'>
+            <column caption='Box' datatype='string' name='[Calculation_1478023070302210]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='&quot;&quot;' />
+            </column>
+            <column-instance column='[Calculation_1478023070302210]' derivation='None' name='[none:Calculation_1478023070302210:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[none:Calculation_1478023070302210:nk]'>
+            <groupfilter function='level-members' level='[none:Calculation_1478023070302210:nk]' />
+          </filter>
+          <slices>
+            <column>[federated.0vshqlz01xf9ym10n6bji01mtn28].[none:Calculation_1478023070302210:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='header'>
+            <format attr='background-color' scope='rows' value='#00000000' />
+            <format attr='background-color' scope='cols' value='#00000000' />
+          </style-rule>
+          <style-rule element='pane'>
+            <format attr='band-color' scope='rows' value='#00000000' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='band-size' scope='rows' value='1' />
+            <format attr='background-color' value='#a1ffb9' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='stroke-size' scope='cols' value='0' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='annotation'>
+            <format attr='rounding' id='annotation_1' value='large' />
+            <format attr='border-style' id='annotation_1' value='solid' />
+            <format attr='fill-color' id='annotation_1' value='#fffffff4' />
+            <format attr='fill-color' id='annotation_2' value='#fffffff7' />
+            <format attr='border-color' id='annotation_2' value='#ffffff' />
+            <format attr='border-style' id='annotation_2' value='solid' />
+            <format attr='rounding' id='annotation_2' value='large' />
+            <format attr='fill-color' id='annotation_3' value='#fafafafe' />
+            <format attr='border-style' id='annotation_3' value='solid' />
+            <format attr='border-color' id='annotation_3' value='#ffffff' />
+            <format attr='rounding' id='annotation_3' value='large' />
+            <format attr='fill-color' id='annotation_4' value='#fafafafc' />
+            <format attr='border-color' id='annotation_4' value='#ffffff' />
+            <format attr='border-style' id='annotation_4' value='solid' />
+            <format attr='rounding' id='annotation_4' value='large' />
+            <format attr='fill-color' id='annotation_5' value='#fffffff9' />
+            <format attr='border-style' id='annotation_5' value='solid' />
+            <format attr='rounding' id='annotation_5' value='large' />
+            <format attr='rounding' id='annotation_6' value='large' />
+            <format attr='fill-color' id='annotation_6' value='#fafafaf7' />
+            <format attr='border-style' id='annotation_6' value='solid' />
+            <format attr='fill-color' id='annotation_7' value='#fafafafe' />
+            <format attr='rounding' id='annotation_7' value='large' />
+            <format attr='rounding' id='annotation_8' value='large' />
+            <format attr='fill-color' id='annotation_8' value='#fafafafc' />
+            <format attr='fill-color' id='annotation_9' value='#fafafaf7' />
+            <format attr='rounding' id='annotation_9' value='large' />
+            <format attr='border-width' id='annotation_4' value='4' />
+            <format attr='border-style' id='annotation_8' value='solid' />
+            <format attr='border-width' id='annotation_6' value='5' />
+            <format attr='border-width' id='annotation_1' value='5' />
+            <format attr='border-style' id='annotation_7' value='solid' />
+            <format attr='border-width' id='annotation_7' value='5' />
+            <format attr='border-width' id='annotation_8' value='5' />
+            <format attr='border-style' id='annotation_9' value='solid' />
+            <format attr='border-width' id='annotation_9' value='5' />
+            <format attr='border-color' id='annotation_9' value='#49b0ff4e' />
+            <format attr='border-color' id='annotation_8' value='#aa557f4e' />
+            <format attr='border-color' id='annotation_6' value='#ae6cff4e' />
+            <format attr='border-color' id='annotation_1' value='#e157594e' />
+            <format attr='border-color' id='annotation_7' value='#0000001b' />
+            <format attr='border-width' id='annotation_3' value='4' />
+            <format attr='border-width' id='annotation_5' value='4' />
+            <format attr='border-color' id='annotation_5' value='#ffffff' />
+            <format attr='border-width' id='annotation_2' value='4' />
+            <format attr='fill-color' id='annotation_10' value='#ffffff' />
+            <format attr='rounding' id='annotation_10' value='medium' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[none:Calculation_1478023070302210:nk]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text />
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+        <annotations>
+          <annotation class='area' id='1' text-pinx='0.5' text-piny='0' text-width-delta='-18'>
+            <formatted-text />
+            <top-left>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.0230769'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.126744'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </top-left>
+            <bottom-right>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.189231'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.263953'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </bottom-right>
+            <text x='0.5' y='71' />
+          </annotation>
+          <annotation class='area' id='2' text-pinx='0.5' text-piny='0.5' text-width-delta='-18'>
+            <formatted-text />
+            <top-left>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.0246154'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.668605'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </top-left>
+            <bottom-right>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.976923'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.963953'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </bottom-right>
+            <text x='0.5' y='0.5' />
+          </annotation>
+          <annotation class='area' id='3' text-pinx='0.5' text-piny='0.5' text-width-delta='-18'>
+            <formatted-text />
+            <top-left>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.0230769'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.305814'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </top-left>
+            <bottom-right>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.246154'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.639535'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </bottom-right>
+            <text x='0.5' y='0.5' />
+          </annotation>
+          <annotation class='area' id='4' text-pinx='0.5' text-piny='0.5' text-width-delta='-18'>
+            <formatted-text />
+            <top-left>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.262308'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.310465'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </top-left>
+            <bottom-right>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.716154'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.639535'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </bottom-right>
+            <text x='0.5' y='0.5' />
+          </annotation>
+          <annotation class='area' id='5' text-pinx='0.5' text-piny='0.5' text-width-delta='-18'>
+            <formatted-text />
+            <top-left>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.731538'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.304651'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </top-left>
+            <bottom-right>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.974615'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.636047'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </bottom-right>
+            <text x='0.5' y='0.5' />
+          </annotation>
+          <annotation class='area' id='6' text-pinx='0.5' text-piny='0.5' text-width-delta='-18'>
+            <formatted-text />
+            <top-left>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.197692'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.126744'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </top-left>
+            <bottom-right>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.362308'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.262791'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </bottom-right>
+            <text x='0.5' y='0.5' />
+          </annotation>
+          <annotation class='area' id='7' text-pinx='0.5' text-piny='0.5' text-width-delta='-18'>
+            <formatted-text />
+            <top-left>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.371538'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.125581'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </top-left>
+            <bottom-right>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.543077'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.261628'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </bottom-right>
+            <text x='0.5' y='0.5' />
+          </annotation>
+          <annotation class='area' id='8' text-pinx='0.5' text-piny='0.5' text-width-delta='-18'>
+            <formatted-text />
+            <top-left>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.55'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.127907'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </top-left>
+            <bottom-right>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.711538'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.262791'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </bottom-right>
+            <text x='0.5' y='0.5' />
+          </annotation>
+          <annotation class='area' id='9' text-pinx='0.5' text-piny='0.5' text-width-delta='-18'>
+            <formatted-text />
+            <top-left>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.720769'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.131395'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </top-left>
+            <bottom-right>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.880769'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.263953'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </bottom-right>
+            <text x='0.5' y='0.5' />
+          </annotation>
+          <annotation class='area' id='10' text-pinx='0.5' text-piny='0.5' text-width-delta='-18'>
+            <formatted-text>
+              <run bold='true' fontcolor='#0000ff' fontname='Times New Roman' fontsize='20'>SECOM Manufacturing Quality Dashboard</run>
+            </formatted-text>
+            <top-left>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.172308'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.00581395'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </top-left>
+            <bottom-right>
+              <visual-coordinate class='axis'>
+                <x-coord cell-offset='0.835385'>
+                  <node-reference />
+                </x-coord>
+                <y-coord cell-offset='0.110465'>
+                  <node-reference />
+                </y-coord>
+                <page-reference />
+              </visual-coordinate>
+            </bottom-right>
+            <text x='0.5' y='0.5' />
+          </annotation>
+        </annotations>
+      </table>
+      <simple-id uuid='{82460C51-0591-4894-B398-6FF6D8C40B62}' />
+    </worksheet>
+    <worksheet name='Total Units KPI'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#000000' fontname='Times New Roman'>Total Units KPI</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Rolling_failure_Trend+ (Secom_Workbook)' name='federated.0vshqlz01xf9ym10n6bji01mtn28' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0vshqlz01xf9ym10n6bji01mtn28'>
+            <column datatype='real' name='[Failure_Percentage]' role='measure' type='quantitative' />
+            <column datatype='real' name='[Pass_Percentage]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[Passed_Units]' role='measure' type='quantitative' />
+            <column caption='Failed Units' datatype='integer' name='[failed_units]' role='measure' type='quantitative' />
+            <column-instance column='[Failure_Percentage]' derivation='Sum' name='[sum:Failure_Percentage:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Pass_Percentage]' derivation='Sum' name='[sum:Pass_Percentage:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Passed_Units]' derivation='Sum' name='[sum:Passed_Units:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[failed_units]' derivation='Sum' name='[sum:failed_units:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[total_units]' derivation='Sum' name='[sum:total_units:qk]' pivot='key' type='quantitative' />
+            <column caption='Total Units' datatype='integer' name='[total_units]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:total_units:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:Passed_Units:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:failed_units:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:Pass_Percentage:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:Failure_Percentage:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[:Measure Names]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:total_units:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:Passed_Units:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:failed_units:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:Pass_Percentage:qk]&quot;</bucket>
+              <bucket>&quot;[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:Failure_Percentage:qk]&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.0vshqlz01xf9ym10n6bji01mtn28].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[:Measure Names]' value='182' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='display' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[:Measure Names]' value='false' />
+          </style-rule>
+          <style-rule element='pane'>
+            <format attr='border-width' data-class='total' scope='rows' value='0' />
+            <format attr='border-style' data-class='total' scope='rows' value='none' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#00000000' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='stroke-size' scope='rows' value='0' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='4' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[Multiple Values]' />
+              <text column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[:Measure Names]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontalignment='0' fontname='Tableau Medium' fontsize='14'><![CDATA[<[federated.0vshqlz01xf9ym10n6bji01mtn28].[Multiple Values]>]]></run>
+                <run fontalignment='0'>Æ&#10;</run>
+                <run fontalignment='0' fontcolor='#333333' fontname='Tableau Regular' fontsize='11'><![CDATA[<[federated.0vshqlz01xf9ym10n6bji01mtn28].[:Measure Names]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[federated.0vshqlz01xf9ym10n6bji01mtn28].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{5FB46E80-65C0-425E-A80B-CAC15F303AEF}' />
+    </worksheet>
+    <worksheet name='Worst Production Days'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#000000' fontname='Times New Roman'>Top 10 Worst Production Days</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Rolling_failure_Trend+ (Secom_Workbook)' name='federated.0vshqlz01xf9ym10n6bji01mtn28' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0vshqlz01xf9ym10n6bji01mtn28'>
+            <column caption='Failed Units' datatype='integer' name='[failed_units]' role='measure' type='quantitative' />
+            <column caption='Failure Rank' datatype='integer' name='[failure_rank]' role='measure' type='quantitative' />
+            <column caption='failure rate (Worst !Production !Days)' datatype='real' name='[failure_rate (Worst !Production !Days)]' role='measure' type='quantitative' />
+            <column-instance column='[failure_rank]' derivation='None' name='[none:failure_rank:qk]' pivot='key' type='quantitative' />
+            <column caption='production day (Worst !Production !Days)' datatype='date' name='[production_day (Worst !Production !Days)]' role='dimension' type='ordinal' />
+            <column-instance column='[failed_units]' derivation='Sum' name='[sum:failed_units:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[failure_rate (Worst !Production !Days)]' derivation='Sum' name='[sum:failure_rate (Worst !Production !Days):qk]' pivot='key' type='quantitative' />
+            <column-instance column='[total_units]' derivation='Sum' name='[sum:total_units:qk]' pivot='key' type='quantitative' />
+            <column caption='Total Units' datatype='integer' name='[total_units]' role='measure' type='quantitative' />
+            <column-instance column='[production_day (Worst !Production !Days)]' derivation='Week-Trunc' name='[twk:production_day (Worst !Production !Days):ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <filter class='quantitative' column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[none:failure_rank:qk]' included-values='in-range'>
+            <min>1</min>
+            <max>28</max>
+          </filter>
+          <slices>
+            <column>[federated.0vshqlz01xf9ym10n6bji01mtn28].[none:failure_rank:qk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='display' class='0' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:failed_units:qk]' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='display' field='[federated.0vshqlz01xf9ym10n6bji01mtn28].[twk:production_day (Worst !Production !Days):ok]' value='false' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#00000000' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-size' value='0' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <color column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:failure_rate (Worst !Production !Days):qk]' />
+              <tooltip column='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:total_units:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='size' value='1.2743645906448364' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0vshqlz01xf9ym10n6bji01mtn28].[twk:production_day (Worst !Production !Days):ok]</rows>
+        <cols>[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:failed_units:qk]</cols>
+      </table>
+      <simple-id uuid='{D02978C2-983F-40E3-AA1B-4E05CF444AA1}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder='true' name='SECOM Manufacturing Quality Dashboard'>
+      <style>
+        <style-rule element='dash-text'>
+          <format attr='text-align' id='dash-text_29' value='center' />
+        </style-rule>
+      </style>
+      <size maxheight='860' maxwidth='1300' sizing-mode='range' />
+      <datasources>
+        <datasource caption='Rolling_failure_Trend+ (Secom_Workbook)' name='federated.0vshqlz01xf9ym10n6bji01mtn28' />
+      </datasources>
+      <datasource-dependencies datasource='federated.0vshqlz01xf9ym10n6bji01mtn28'>
+        <column caption='Failure Rank' datatype='integer' name='[failure_rank]' role='measure' type='quantitative' />
+        <column-instance column='[failure_rank]' derivation='None' name='[none:failure_rank:qk]' pivot='key' type='quantitative' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='24' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98122' id='31' param='vert' type-v2='layout-flow' w='98770' x='615' y='939'>
+            <zone h='5869' id='32' type-v2='title' w='98770' x='615' y='939'>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+            <zone h='92253' id='27' param='vert' type-v2='layout-flow' w='98770' x='615' y='6808'>
+              <zone h='92253' id='25' type-v2='layout-basic' w='98770' x='615' y='6808' />
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+        <zone h='100939' id='5' is-centered='0' is-scaled='1' param='C:/Users/keert/Downloads/green_bg1.jpg' type-v2='bitmap' w='100000' x='0' y='0' />
+        <zone h='100939' id='6' name='Sheet 6' show-title='false' w='100000' x='0' y='0' />
+        <zone h='26643' id='7' name='Daily Failure Trend' w='91846' x='3923' y='69131' />
+        <zone h='7512' id='8' name='Daily Failure Trend' pane-specification-id='5' param='[federated.0vshqlz01xf9ym10n6bji01mtn28].[:Measure Names]' type-v2='color' w='13769' x='81846' y='68897' />
+        <zone h='31808' id='9' name='Failure Rate Trend' w='21923' x='3000' y='32160' />
+        <zone h='40258' id='11' name='Sensor Comparison' show-title='false' w='25692' x='72692' y='28169' />
+        <zone h='17371' id='12' name='Sensor Comparison' pane-specification-id='1' param='[federated.0vshqlz01xf9ym10n6bji01mtn28].[none:sensor_name:nk]' type-v2='color' w='10615' x='88846' y='11737' />
+        <zone h='30516' id='14' name='Worst Production Days' w='35231' x='27308' y='32394' />
+        <zone h='7629' id='15' name='Worst Production Days' param='[federated.0vshqlz01xf9ym10n6bji01mtn28].[none:failure_rank:qk]' show-domain='false' show-null-ctrls='false' type-v2='filter' w='12308' x='58077' y='32394' />
+        <zone forceUpdate='true' h='11972' id='16' type-v2='text' w='13000' x='4077' y='14319'>
+          <formatted-text>
+            <run bold='true' fontalignment='1' fontcolor='#fd6551' fontname='Tableau Semibold' fontsize='18'>1,567</run>
+            <run fontalignment='1'>Æ&#10;</run>
+            <run bold='true' fontalignment='1' fontcolor='#fd6551' fontname='Tableau Semibold' fontsize='18'>Total Units</run>
+          </formatted-text>
+        </zone>
+        <zone h='3521' id='17' type-v2='text' w='7692' x='29615' y='47653' />
+        <zone h='9624' id='18' type-v2='text' w='14615' x='20692' y='14671'>
+          <formatted-text>
+            <run bold='true' fontalignment='1' fontcolor='#ae6cff' fontname='Tableau Semibold' fontsize='18'>104</run>
+            <run fontalignment='1'>Æ&#10;</run>
+            <run bold='true' fontalignment='1' fontcolor='#ae6cff' fontname='Tableau Semibold' fontsize='18'>Passed Units</run>
+          </formatted-text>
+        </zone>
+        <zone h='9624' id='19' type-v2='text' w='13462' x='38615' y='14554'>
+          <formatted-text>
+            <run bold='true' fontalignment='1' fontcolor='#00aa00' fontname='Tableau Semibold' fontsize='18'>1,463</run>
+            <run fontalignment='1'>Æ&#10;</run>
+            <run bold='true' fontalignment='1' fontcolor='#00aa00' fontname='Tableau Semibold' fontsize='18'>Failed Units</run>
+          </formatted-text>
+        </zone>
+        <zone h='10915' id='20' type-v2='text' w='14077' x='55923' y='14202'>
+          <formatted-text>
+            <run bold='true' fontalignment='1' fontcolor='#aa557f' fontname='Tableau Semibold' fontsize='18'>7</run>
+            <run fontalignment='1'>Æ&#10;</run>
+            <run bold='true' fontalignment='1' fontcolor='#aa557f' fontname='Tableau Semibold' fontsize='18'>Pass %</run>
+          </formatted-text>
+        </zone>
+        <zone h='10446' id='21' type-v2='text' w='14923' x='72462' y='14906'>
+          <formatted-text>
+            <run bold='true' fontalignment='1' fontcolor='#49b0ff' fontname='Tableau Semibold' fontsize='18'>93</run>
+            <run fontalignment='1'>Æ&#10;</run>
+            <run bold='true' fontalignment='1' fontcolor='#49b0ff' fontname='Tableau Semibold' fontsize='18'>Fail %</run>
+          </formatted-text>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='2350' minheight='2350' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='36' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98122' id='35' param='vert' type-v2='layout-flow' w='98770' x='615' y='939'>
+                <zone h='5869' id='32' type-v2='title' w='98770' x='615' y='939'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='100939' id='5' is-centered='0' is-fixed='true' is-scaled='1' param='C:/Users/keert/Downloads/green_bg1.jpg' type-v2='bitmap' w='100000' x='0' y='0'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='100939' id='6' is-fixed='true' name='Sheet 6' show-title='false' w='100000' x='0' y='0'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='10915' id='20' type-v2='text' w='14077' x='55923' y='14202'>
+                  <formatted-text>
+                    <run bold='true' fontalignment='1' fontcolor='#aa557f' fontname='Tableau Semibold' fontsize='18'>7</run>
+                    <run fontalignment='1'>Æ&#10;</run>
+                    <run bold='true' fontalignment='1' fontcolor='#aa557f' fontname='Tableau Semibold' fontsize='18'>Pass %</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone forceUpdate='true' h='11972' id='16' type-v2='text' w='13000' x='4077' y='14319'>
+                  <formatted-text>
+                    <run bold='true' fontalignment='1' fontcolor='#fd6551' fontname='Tableau Semibold' fontsize='18'>1,567</run>
+                    <run fontalignment='1'>Æ&#10;</run>
+                    <run bold='true' fontalignment='1' fontcolor='#fd6551' fontname='Tableau Semibold' fontsize='18'>Total Units</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='9624' id='19' type-v2='text' w='13462' x='38615' y='14554'>
+                  <formatted-text>
+                    <run bold='true' fontalignment='1' fontcolor='#00aa00' fontname='Tableau Semibold' fontsize='18'>1,463</run>
+                    <run fontalignment='1'>Æ&#10;</run>
+                    <run bold='true' fontalignment='1' fontcolor='#00aa00' fontname='Tableau Semibold' fontsize='18'>Failed Units</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='9624' id='18' type-v2='text' w='14615' x='20692' y='14671'>
+                  <formatted-text>
+                    <run bold='true' fontalignment='1' fontcolor='#ae6cff' fontname='Tableau Semibold' fontsize='18'>104</run>
+                    <run fontalignment='1'>Æ&#10;</run>
+                    <run bold='true' fontalignment='1' fontcolor='#ae6cff' fontname='Tableau Semibold' fontsize='18'>Passed Units</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='10446' id='21' type-v2='text' w='14923' x='72462' y='14906'>
+                  <formatted-text>
+                    <run bold='true' fontalignment='1' fontcolor='#49b0ff' fontname='Tableau Semibold' fontsize='18'>93</run>
+                    <run fontalignment='1'>Æ&#10;</run>
+                    <run bold='true' fontalignment='1' fontcolor='#49b0ff' fontname='Tableau Semibold' fontsize='18'>Fail %</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='40258' id='11' is-fixed='true' name='Sensor Comparison' show-title='false' w='25692' x='72692' y='28169'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='17371' id='12' name='Sensor Comparison' pane-specification-id='1' param='[federated.0vshqlz01xf9ym10n6bji01mtn28].[none:sensor_name:nk]' type-v2='color' w='10615' x='88846' y='11737'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='273' h='31808' id='9' is-fixed='true' name='Failure Rate Trend' w='21923' x='3000' y='32160'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7629' id='15' name='Worst Production Days' param='[federated.0vshqlz01xf9ym10n6bji01mtn28].[none:failure_rank:qk]' show-domain='false' show-null-ctrls='false' type-v2='filter' w='12308' x='58077' y='32394'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='262' h='30516' id='14' is-fixed='true' name='Worst Production Days' w='35231' x='27308' y='32394'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='3521' id='17' type-v2='text' w='7692' x='29615' y='47653'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='229' h='26643' id='7' is-fixed='true' name='Daily Failure Trend' w='91846' x='3923' y='69131'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7512' id='8' name='Daily Failure Trend' pane-specification-id='5' param='[federated.0vshqlz01xf9ym10n6bji01mtn28].[:Measure Names]' type-v2='color' w='13769' x='81846' y='68897'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{E4C78A03-02AF-4311-98CE-FBCF245FCF82}' />
+    </dashboard>
+  </dashboards>
+  <windows saved-dpi-scale-factor='1.25' source-height='37'>
+    <window class='worksheet' name='Daily Failure Trend'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='132'>
+            <card pane-specification-id='5' param='[federated.0vshqlz01xf9ym10n6bji01mtn28].[:Measure Names]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{F9047518-EB60-462D-905D-A55C4E4787E6}' />
+    </window>
+    <window class='worksheet' name='Failure Rate Trend'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{F657B4B7-C485-4AFA-888F-30F69BE725D7}' />
+    </window>
+    <window class='worksheet' name='Worst Production Days'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card param='[federated.0vshqlz01xf9ym10n6bji01mtn28].[none:failure_rank:qk]' show-domain='false' show-null-ctrls='false' type='filter' />
+            <card pane-specification-id='0' param='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:failure_rate (Worst !Production !Days):qk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{2FEB6A23-1FE1-4037-B55B-053549660534}' />
+    </window>
+    <window class='worksheet' name='Total Units KPI'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{7C12D74F-5271-48D9-93EE-D16159480E3D}' />
+    </window>
+    <window class='worksheet' name='Sensor Comparison'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='1' param='[federated.0vshqlz01xf9ym10n6bji01mtn28].[none:sensor_name:nk]' type='color' />
+            <card pane-specification-id='1' param='[federated.0vshqlz01xf9ym10n6bji01mtn28].[sum:pass_avg:qk]' type='size' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{C7BC64F9-A8F6-40A3-B20E-7872D2FDDF4E}' />
+    </window>
+    <window class='dashboard' maximized='true' name='SECOM Manufacturing Quality Dashboard'>
+      <viewpoints>
+        <viewpoint name='Daily Failure Trend'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Failure Rate Trend'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Sensor Comparison'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Sheet 6'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Worst Production Days'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{7D00C652-F8C8-4E18-88AD-77D600C5E000}' />
+    </window>
+    <window class='worksheet' name='Sheet 6'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{47250F47-1120-4DC0-A763-300CF44C562A}' />
+    </window>
+  </windows>
+  <thumbnails>
+    <thumbnail height='192' name='Daily Failure Trend' width='192'>
+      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
+      AElFTkSuQmCC
+    </thumbnail>
+    <thumbnail height='192' name='Failure Rate Trend' width='192'>
+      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
+    </thumbnail>
+    <thumbnail height='192' name='SECOM Manufacturing Quality Dashboard' width='192'>
+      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
+    </thumbnail>
+    <thumbnail height='192' name='Sensor Comparison' width='192'>
+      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
+      AElFTkSuQmCC
+    </thumbnail>
+    <thumbnail height='192' name='Sheet 6' width='192'>
+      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
+      SUVORK5CYII=
+    </thumbnail>
+    <thumbnail height='61' name='Total Units KPI' width='192'>
+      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
+      04hAs8Cn+R8DITnfjJt7iQAAAABJRU5ErkJggg==
+    </thumbnail>
+    <thumbnail height='192' name='Worst Production Days' width='192'>
+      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
+    </thumbnail>
+  </thumbnails>
+</workbook>
